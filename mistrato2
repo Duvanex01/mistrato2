@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internet y Cultura: Tecnología desde el Territorio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tierra: '#8B4513',
+            tierraLight: '#A0522D',
+            selva: '#228B22',
+            selvaLight: '#32CD32',
+            rio: '#1E90FF',
+            rioLight: '#87CEEB',
+            arena: '#F5DEB3',
+            crema: '#FFF8DC',
+            noche: '#2F4F4F'
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['Nunito', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .embera-pattern {
+      background-image: 
+        linear-gradient(45deg, rgba(139, 69, 19, 0.05) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(139, 69, 19, 0.05) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(139, 69, 19, 0.05) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(139, 69, 19, 0.05) 75%);
+      background-size: 20px 20px;
+    }
+    
+    .geometric-border {
+      border-image: repeating-linear-gradient(
+        45deg,
+        #8B4513,
+        #8B4513 10px,
+        #228B22 10px,
+        #228B22 20px
+      ) 8;
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.6s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .timeline-item {
+      position: relative;
+      padding-left: 30px;
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 16px;
+      height: 16px;
+      background: linear-gradient(135deg, #8B4513, #228B22);
+      border-radius: 50%;
+    }
+    
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 28px;
+      width: 2px;
+      height: calc(100% - 8px);
+      background: linear-gradient(to bottom, #8B4513, #228B22);
+    }
+    
+    .timeline-item:last-child::after {
+      display: none;
+    }
+    
+    .scroll-smooth {
+      scroll-behavior: smooth;
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #F5DEB3;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .quote-box {
+      border-left: 4px solid #228B22;
+      background: linear-gradient(90deg, rgba(34, 139, 34, 0.1), transparent);
+    }
+    
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    
+    .active-section {
+      background: rgba(139, 69, 19, 0.1);
+      border-radius: 8px;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body bg-crema text-noche overflow-auto">
+  <div id="app-container" class="w-full min-h-full"><!-- Navegación Fija -->
+   <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 bg-tierra shadow-lg">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="flex items-center justify-between h-16">
+      <div class="flex items-center space-x-2">
+       <svg class="w-8 h-8 text-arena" viewbox="0 0 40 40" fill="currentColor"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2" /> <path d="M20 5 L25 15 L35 15 L27 22 L30 33 L20 27 L10 33 L13 22 L5 15 L15 15 Z" fill="currentColor" />
+       </svg><span id="nav-title" class="text-arena font-display font-bold text-lg hidden sm:block">Internet y Cultura</span>
+      </div><!-- Menú Desktop -->
+      <div class="hidden md:flex items-center space-x-1"><a href="#inicio" class="nav-link text-arena px-3 py-2 text-sm font-medium hover:text-white transition-colors">Inicio</a> <a href="#internet" class="nav-link text-arena px-3 py-2 text-sm font-medium hover:text-white transition-colors">Internet</a> <a href="#evolucion" class="nav-link text-arena px-3 py-2 text-sm font-medium hover:text-white transition-colors">Evolución</a> <a href="#competencias" class="nav-link text-arena px-3 py-2 text-sm font-medium hover:text-white transition-colors">Competencias</a> <a href="#cultura" class="nav-link text-arena px-3 py-2 text-sm font-medium hover:text-white transition-colors">Cultura</a> <a href="#cosmotecnia" class="nav-link text-arena px-3 py-2 text-sm font-medium hover:text-white transition-colors">Cosmotecnia</a> <a href="#recursos" class="nav-link text-arena px-3 py-2 text-sm font-medium hover:text-white transition-colors">Recursos</a> <a href="#quiz" class="nav-link text-arena px-3 py-2 text-sm font-medium hover:text-white transition-colors">Quiz</a>
+      </div><!-- Botón Menú Móvil --> <button id="mobile-menu-btn" class="md:hidden text-arena p-2 rounded-lg hover:bg-tierraLight transition-colors">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div><!-- Menú Móvil -->
+     <div id="mobile-menu" class="hidden md:hidden pb-4">
+      <div class="flex flex-col space-y-1"><a href="#inicio" class="text-arena px-3 py-2 text-sm font-medium hover:bg-tierraLight rounded-lg transition-colors">🏠 Inicio</a> <a href="#internet" class="text-arena px-3 py-2 text-sm font-medium hover:bg-tierraLight rounded-lg transition-colors">🌐 Internet</a> <a href="#evolucion" class="text-arena px-3 py-2 text-sm font-medium hover:bg-tierraLight rounded-lg transition-colors">📈 Evolución</a> <a href="#competencias" class="text-arena px-3 py-2 text-sm font-medium hover:bg-tierraLight rounded-lg transition-colors">🎯 Competencias</a> <a href="#cultura" class="text-arena px-3 py-2 text-sm font-medium hover:bg-tierraLight rounded-lg transition-colors">🎭 Cultura</a> <a href="#cosmotecnia" class="text-arena px-3 py-2 text-sm font-medium hover:bg-tierraLight rounded-lg transition-colors">🔮 Cosmotecnia</a> <a href="#recursos" class="text-arena px-3 py-2 text-sm font-medium hover:bg-tierraLight rounded-lg transition-colors">📚 Recursos</a> <a href="#quiz" class="text-arena px-3 py-2 text-sm font-medium hover:bg-tierraLight rounded-lg transition-colors">✅ Quiz</a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Contenido Principal -->
+   <main class="pt-16"><!-- SECCIÓN 1: INICIO -->
+    <section id="inicio" class="min-h-screen embera-pattern relative overflow-hidden">
+     <div class="absolute inset-0 bg-gradient-to-br from-selva/20 via-transparent to-rio/20"></div>
+     <div class="relative max-w-6xl mx-auto px-4 py-12 md:py-20">
+      <div class="text-center fade-in"><!-- Ilustración SVG Principal -->
+       <div class="mb-8 flex justify-center">
+        <svg class="w-48 h-48 md:w-64 md:h-64" viewbox="0 0 200 200"><!-- Montañas --> <path d="M0 150 L40 100 L80 130 L120 80 L160 120 L200 90 L200 200 L0 200 Z" fill="#228B22" opacity="0.6" /> <path d="M0 160 L60 120 L100 150 L140 110 L200 140 L200 200 L0 200 Z" fill="#32CD32" opacity="0.5" /> <!-- Río --> <path d="M0 180 Q50 170 100 185 Q150 200 200 175 L200 200 L0 200 Z" fill="#1E90FF" opacity="0.6" /> <!-- Sol --> <circle cx="160" cy="40" r="25" fill="#F5DEB3" /> <g stroke="#F5DEB3" stroke-width="2">
+          <line x1="160" y1="5" x2="160" y2="15" />
+          <line x1="160" y1="65" x2="160" y2="75" />
+          <line x1="125" y1="40" x2="135" y2="40" />
+          <line x1="185" y1="40" x2="195" y2="40" />
+          <line x1="135" y1="15" x2="142" y2="22" />
+          <line x1="178" y1="58" x2="185" y2="65" />
+          <line x1="135" y1="65" x2="142" y2="58" />
+          <line x1="178" y1="22" x2="185" y2="15" />
+         </g> <!-- Personas con dispositivos --> <g transform="translate(50, 100)"><!-- Persona 1 -->
+          <circle cx="0" cy="0" r="10" fill="#8B4513" />
+          <rect x="-8" y="12" width="16" height="25" rx="3" fill="#A0522D" /> <!-- Tablet -->
+          <rect x="10" y="15" width="12" height="8" rx="1" fill="#2F4F4F" />
+          <rect x="11" y="16" width="10" height="6" fill="#87CEEB" />
+         </g> <g transform="translate(90, 110)"><!-- Persona 2 -->
+          <circle cx="0" cy="0" r="10" fill="#8B4513" />
+          <rect x="-8" y="12" width="16" height="25" rx="3" fill="#228B22" /> <!-- Laptop -->
+          <rect x="-15" y="20" width="15" height="10" rx="1" fill="#2F4F4F" />
+          <rect x="-14" y="21" width="13" height="7" fill="#1E90FF" />
+         </g> <!-- Señales WiFi --> <g stroke="#1E90FF" fill="none" stroke-width="1.5" opacity="0.7">
+          <path d="M70 85 Q75 80 80 85" />
+          <path d="M67 80 Q75 72 83 80" />
+          <path d="M64 75 Q75 64 86 75" />
+         </g> <!-- Globo terráqueo pequeño --> <g transform="translate(30, 50)">
+          <circle cx="0" cy="0" r="15" fill="#1E90FF" opacity="0.3" />
+          <circle cx="0" cy="0" r="15" fill="none" stroke="#228B22" stroke-width="1" />
+          <ellipse cx="0" cy="0" rx="15" ry="6" fill="none" stroke="#228B22" stroke-width="0.5" />
+          <ellipse cx="0" cy="0" rx="6" ry="15" fill="none" stroke="#228B22" stroke-width="0.5" />
+         </g>
+        </svg>
+       </div>
+       <h1 id="main-title" class="font-display text-4xl md:text-6xl font-bold text-tierra mb-6 leading-tight">Internet y Cultura:<br><span class="text-selva">Tecnología desde el Territorio</span></h1>
+       <p id="welcome-text" class="text-lg md:text-xl text-noche/80 max-w-3xl mx-auto mb-8 leading-relaxed">Bienvenidos, estudiantes de la comunidad <strong class="text-tierra">Embera de Mistrató</strong>. En este espacio aprenderemos cómo Internet puede dialogar con nuestra cultura, fortaleciendo nuestros saberes ancestrales mientras navegamos el mundo digital.</p>
+       <div class="flex flex-wrap justify-center gap-4 mb-12"><a href="#internet" class="inline-flex items-center px-6 py-3 bg-selva text-white font-semibold rounded-full hover:bg-selvaLight transition-all transform hover:scale-105 shadow-lg"> <span>Comenzar el viaje</span>
+         <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+         </svg></a> <a href="#quiz" class="inline-flex items-center px-6 py-3 bg-rio text-white font-semibold rounded-full hover:bg-rioLight hover:text-noche transition-all transform hover:scale-105 shadow-lg"> <span>Ir al Quiz</span>
+         <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+         </svg></a>
+       </div><!-- Decoración geométrica Embera -->
+       <div class="flex justify-center space-x-2">
+        <div class="w-4 h-4 bg-tierra rotate-45"></div>
+        <div class="w-4 h-4 bg-selva rotate-45"></div>
+        <div class="w-4 h-4 bg-rio rotate-45"></div>
+        <div class="w-4 h-4 bg-tierra rotate-45"></div>
+        <div class="w-4 h-4 bg-selva rotate-45"></div>
+       </div>
+      </div>
+     </div>
+    </section><!-- SECCIÓN 2: ¿QUÉ ES INTERNET? -->
+    <section id="internet" class="py-16 bg-white">
+     <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-12 fade-in"><span class="inline-block px-4 py-1 bg-rio/20 text-rio rounded-full text-sm font-semibold mb-4">Módulo 1</span>
+       <h2 class="font-display text-3xl md:text-4xl font-bold text-tierra mb-4">🌐 ¿Qué es Internet?</h2>
+       <div class="w-24 h-1 bg-gradient-to-r from-tierra via-selva to-rio mx-auto"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 items-center mb-12">
+       <div><!-- Ilustración de red -->
+        <svg class="w-full max-w-sm mx-auto" viewbox="0 0 300 250"><!-- Nodos de la red --> <g fill="#1E90FF">
+          <circle cx="150" cy="125" r="20" />
+          <circle cx="70" cy="60" r="15" />
+          <circle cx="230" cy="60" r="15" />
+          <circle cx="50" cy="150" r="12" />
+          <circle cx="250" cy="150" r="12" />
+          <circle cx="100" cy="210" r="14" />
+          <circle cx="200" cy="210" r="14" />
+         </g> <!-- Conexiones --> <g stroke="#228B22" stroke-width="2" opacity="0.6">
+          <line x1="150" y1="125" x2="70" y2="60" />
+          <line x1="150" y1="125" x2="230" y2="60" />
+          <line x1="150" y1="125" x2="50" y2="150" />
+          <line x1="150" y1="125" x2="250" y2="150" />
+          <line x1="150" y1="125" x2="100" y2="210" />
+          <line x1="150" y1="125" x2="200" y2="210" />
+          <line x1="70" y1="60" x2="50" y2="150" />
+          <line x1="230" y1="60" x2="250" y2="150" />
+          <line x1="100" y1="210" x2="200" y2="210" />
+         </g> <!-- Iconos en nodos --> <g fill="white" font-size="12">
+          <text x="150" y="130" text-anchor="middle">
+           🌍
+          </text>
+          <text x="70" y="65" text-anchor="middle">
+           💻
+          </text>
+          <text x="230" y="65" text-anchor="middle">
+           📱
+          </text>
+          <text x="50" y="155" text-anchor="middle">
+           🏠
+          </text>
+          <text x="250" y="155" text-anchor="middle">
+           🏫
+          </text>
+          <text x="100" y="215" text-anchor="middle">
+           👤
+          </text>
+          <text x="200" y="215" text-anchor="middle">
+           👥
+          </text>
+         </g>
+        </svg>
+       </div>
+       <div class="space-y-6">
+        <div class="bg-crema p-6 rounded-2xl shadow-md">
+         <h3 class="font-display text-xl font-bold text-selva mb-3">📖 Definición</h3>
+         <p class="text-noche/80 leading-relaxed">Internet es una <strong>red global de computadoras conectadas</strong> que permite compartir información, comunicarnos y acceder a conocimientos de todo el mundo. Es como un gran <em>camino digital</em> que conecta comunidades, escuelas y personas.</p>
+        </div>
+        <div class="quote-box p-5 rounded-r-xl">
+         <p class="text-noche/90 italic mb-2">"Internet es la infraestructura tecnológica de la sociedad red, donde las relaciones sociales, económicas y culturales se transforman fundamentalmente."</p><cite class="text-tierra font-semibold text-sm">— Castells (2001, p. 15)</cite>
+        </div>
+       </div>
+      </div><!-- La Sociedad Red -->
+      <div class="bg-gradient-to-r from-tierra/10 to-selva/10 p-8 rounded-3xl mb-12">
+       <h3 class="font-display text-2xl font-bold text-tierra mb-6 text-center">🕸️ La Sociedad Red de Manuel Castells</h3>
+       <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-5 rounded-xl shadow-md card-hover text-center">
+         <div class="text-4xl mb-3">
+          🔗
+         </div>
+         <h4 class="font-bold text-selva mb-2">Conexión Global</h4>
+         <p class="text-sm text-noche/70">Según Castells (2001), vivimos en una era donde la <strong>conectividad define las oportunidades</strong> de participación social y económica.</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-md card-hover text-center">
+         <div class="text-4xl mb-3">
+          💡
+         </div>
+         <h4 class="font-bold text-selva mb-2">Flujos de Información</h4>
+         <p class="text-sm text-noche/70">La información viaja constantemente, creando lo que Castells llama <strong>"el espacio de los flujos"</strong> (2001, p. 453).</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-md card-hover text-center">
+         <div class="text-4xl mb-3">
+          ⚖️
+         </div>
+         <h4 class="font-bold text-selva mb-2">Brechas Digitales</h4>
+         <p class="text-sm text-noche/70">No todos tienen el mismo acceso; existe una <strong>brecha digital</strong> que afecta especialmente a comunidades rurales e indígenas.</p>
+        </div>
+       </div>
+      </div><!-- Ejemplo Contextualizado -->
+      <div class="bg-selva/10 border-2 border-selva/30 p-6 rounded-2xl">
+       <h3 class="font-display text-xl font-bold text-selva mb-4 flex items-center"><span class="mr-2">📍</span> En Nuestro Territorio: Mistrató, Risaralda</h3>
+       <p class="text-noche/80 mb-4">En nuestra comunidad Embera, Internet llega a través de <strong>puntos de conectividad rural</strong> y dispositivos móviles. Aunque la señal no siempre es estable en las montañas y zonas alejadas, cada vez más jóvenes pueden acceder a información educativa, comunicarse con familiares lejanos y compartir nuestra cultura con el mundo.</p>
+       <div class="bg-white p-4 rounded-xl">
+        <h4 class="font-semibold text-tierra mb-3">🤔 Pregunta para reflexionar:</h4>
+        <p class="text-lg text-noche italic">"¿Cómo ha transformado Internet nuestra comunidad? ¿Qué cambios positivos y negativos has observado?"</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- SECCIÓN 3: EVOLUCIÓN DE INTERNET -->
+    <section id="evolucion" class="py-16 embera-pattern">
+     <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-12"><span class="inline-block px-4 py-1 bg-selva/20 text-selva rounded-full text-sm font-semibold mb-4">Módulo 2</span>
+       <h2 class="font-display text-3xl md:text-4xl font-bold text-tierra mb-4">📈 Evolución de Internet</h2>
+       <div class="w-24 h-1 bg-gradient-to-r from-tierra via-selva to-rio mx-auto"></div>
+       <p class="mt-4 text-noche/70 max-w-2xl mx-auto">Internet ha evolucionado desde páginas estáticas hasta sistemas inteligentes. Conocer esta historia nos ayuda a entender el presente y prepararnos para el futuro.</p>
+      </div><!-- Línea de Tiempo Interactiva -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl mb-12">
+       <h3 class="font-display text-2xl font-bold text-center text-selva mb-8">⏳ Línea del Tiempo</h3>
+       <div class="space-y-8"><!-- Web 1.0 -->
+        <div class="timeline-item pb-8">
+         <div class="bg-gradient-to-r from-rio/20 to-transparent p-6 rounded-xl ml-4">
+          <div class="flex flex-wrap items-center gap-3 mb-3"><span class="px-3 py-1 bg-rio text-white text-sm font-bold rounded-full">1990 - 2004</span>
+           <h4 class="font-display text-xl font-bold text-rio">Web 1.0 — La Web Informativa</h4>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+           <div>
+            <p class="text-noche/80 mb-3"><strong>🔹 Característica principal:</strong> Solo lectura. Los usuarios consumían información pero no podían interactuar ni crear contenido.</p>
+            <p class="text-noche/80"><strong>🔹 Ejemplo:</strong> Páginas web estáticas como enciclopedias digitales y sitios de noticias básicos.</p>
+           </div>
+           <div class="flex items-center justify-center">
+            <svg class="w-24 h-24" viewbox="0 0 100 100"><rect x="10" y="10" width="80" height="60" rx="5" fill="#1E90FF" opacity="0.3" /> <rect x="15" y="15" width="70" height="8" fill="#1E90FF" /> <rect x="15" y="28" width="50" height="4" fill="#2F4F4F" opacity="0.5" /> <rect x="15" y="35" width="60" height="4" fill="#2F4F4F" opacity="0.5" /> <rect x="15" y="42" width="45" height="4" fill="#2F4F4F" opacity="0.5" /> <rect x="15" y="52" width="70" height="12" fill="#87CEEB" opacity="0.5" /> <text x="50" y="85" text-anchor="middle" fill="#1E90FF" font-size="10">
+              📖 Solo lectura
+             </text>
+            </svg>
+           </div>
+          </div>
+         </div>
+        </div><!-- Web 2.0 -->
+        <div class="timeline-item pb-8">
+         <div class="bg-gradient-to-r from-selva/20 to-transparent p-6 rounded-xl ml-4">
+          <div class="flex flex-wrap items-center gap-3 mb-3"><span class="px-3 py-1 bg-selva text-white text-sm font-bold rounded-full">2004 - 2020</span>
+           <h4 class="font-display text-xl font-bold text-selva">Web 2.0 — La Web Participativa</h4>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+           <div>
+            <p class="text-noche/80 mb-3"><strong>🔹 Característica principal:</strong> Lectura y escritura. Los usuarios pueden crear, compartir y colaborar. Nacen las redes sociales.</p>
+            <p class="text-noche/80"><strong>🔹 Ejemplo:</strong> Facebook, YouTube, Wikipedia, blogs, foros.</p>
+           </div>
+           <div class="flex items-center justify-center">
+            <svg class="w-24 h-24" viewbox="0 0 100 100"><circle cx="50" cy="40" r="25" fill="#228B22" opacity="0.3" /> <circle cx="30" cy="30" r="10" fill="#228B22" /> <circle cx="70" cy="30" r="10" fill="#228B22" /> <circle cx="50" cy="55" r="10" fill="#228B22" /> <line x1="30" y1="30" x2="70" y2="30" stroke="#228B22" stroke-width="2" /> <line x1="30" y1="30" x2="50" y2="55" stroke="#228B22" stroke-width="2" /> <line x1="70" y1="30" x2="50" y2="55" stroke="#228B22" stroke-width="2" /> <text x="30" y="33" text-anchor="middle" fill="white" font-size="8">
+              👤
+             </text> <text x="70" y="33" text-anchor="middle" fill="white" font-size="8">
+              👤
+             </text> <text x="50" y="58" text-anchor="middle" fill="white" font-size="8">
+              👤
+             </text> <text x="50" y="90" text-anchor="middle" fill="#228B22" font-size="10">
+              🤝 Colaboración
+             </text>
+            </svg>
+           </div>
+          </div>
+         </div>
+        </div><!-- Web 3.0 -->
+        <div class="timeline-item">
+         <div class="bg-gradient-to-r from-tierra/20 to-transparent p-6 rounded-xl ml-4">
+          <div class="flex flex-wrap items-center gap-3 mb-3"><span class="px-3 py-1 bg-tierra text-white text-sm font-bold rounded-full">2020 - Presente</span>
+           <h4 class="font-display text-xl font-bold text-tierra">Web 3.0 — La Web Inteligente</h4>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+           <div>
+            <p class="text-noche/80 mb-3"><strong>🔹 Característica principal:</strong> Inteligencia artificial, personalización, descentralización y blockchain. La web "entiende" contextos.</p>
+            <p class="text-noche/80"><strong>🔹 Ejemplo:</strong> Asistentes de IA, criptomonedas, metaverso, datos descentralizados.</p>
+           </div>
+           <div class="flex items-center justify-center">
+            <svg class="w-24 h-24" viewbox="0 0 100 100"><circle cx="50" cy="45" r="30" fill="#8B4513" opacity="0.2" /> <path d="M50 20 L60 35 L75 35 L65 48 L70 65 L50 55 L30 65 L35 48 L25 35 L40 35 Z" fill="#8B4513" opacity="0.7" /> <circle cx="50" cy="43" r="12" fill="#8B4513" /> <circle cx="45" cy="40" r="3" fill="white" /> <circle cx="55" cy="40" r="3" fill="white" /> <path d="M45 48 Q50 52 55 48" stroke="white" stroke-width="2" fill="none" /> <text x="50" y="90" text-anchor="middle" fill="#8B4513" font-size="10">
+              🤖 Inteligente
+             </text>
+            </svg>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Reflexión Crítica -->
+      <div class="bg-white border-l-4 border-tierra p-6 rounded-r-2xl shadow-lg">
+       <h3 class="font-display text-xl font-bold text-tierra mb-4">⚠️ Reflexión Crítica: Ventajas y Riesgos</h3>
+       <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-selva/10 p-5 rounded-xl">
+         <h4 class="font-bold text-selva mb-3 flex items-center"><span class="mr-2">✅</span> Ventajas</h4>
+         <ul class="space-y-2 text-noche/80 text-sm">
+          <li class="flex items-start"><span class="mr-2 text-selva">•</span> Acceso a educación y conocimiento mundial</li>
+          <li class="flex items-start"><span class="mr-2 text-selva">•</span> Comunicación con familiares y otras comunidades</li>
+          <li class="flex items-start"><span class="mr-2 text-selva">•</span> Preservación y difusión de cultura propia</li>
+          <li class="flex items-start"><span class="mr-2 text-selva">•</span> Oportunidades económicas y laborales</li>
+         </ul>
+        </div>
+        <div class="bg-red-50 p-5 rounded-xl">
+         <h4 class="font-bold text-red-600 mb-3 flex items-center"><span class="mr-2">⚠️</span> Riesgos</h4>
+         <ul class="space-y-2 text-noche/80 text-sm">
+          <li class="flex items-start"><span class="mr-2 text-red-500">•</span> Desinformación y noticias falsas</li>
+          <li class="flex items-start"><span class="mr-2 text-red-500">•</span> Pérdida de privacidad y datos personales</li>
+          <li class="flex items-start"><span class="mr-2 text-red-500">•</span> Dependencia tecnológica excesiva</li>
+          <li class="flex items-start"><span class="mr-2 text-red-500">•</span> Posible erosión de tradiciones culturales</li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- SECCIÓN 4: COMPETENCIAS DIGITALES Y CIUDADANÍA GLOBAL -->
+    <section id="competencias" class="py-16 bg-white">
+     <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-12"><span class="inline-block px-4 py-1 bg-tierra/20 text-tierra rounded-full text-sm font-semibold mb-4">Módulo 3</span>
+       <h2 class="font-display text-3xl md:text-4xl font-bold text-tierra mb-4">🎯 Competencias Digitales y Ciudadanía Global</h2>
+       <div class="w-24 h-1 bg-gradient-to-r from-tierra via-selva to-rio mx-auto"></div>
+      </div><!-- Definición UNESCO -->
+      <div class="bg-gradient-to-br from-rio/10 to-selva/10 p-8 rounded-3xl mb-12">
+       <div class="flex items-start gap-4 mb-6">
+        <div class="w-16 h-16 bg-rio rounded-2xl flex items-center justify-center text-3xl flex-shrink-0">
+         🌍
+        </div>
+        <div>
+         <h3 class="font-display text-xl font-bold text-rio mb-2">Según UNESCO</h3>
+         <p class="text-noche/80 leading-relaxed">Las <strong>competencias digitales</strong> son "el conjunto de habilidades que permiten a los individuos utilizar dispositivos digitales, aplicaciones de comunicación y redes para acceder y gestionar información" <span class="text-tierra font-semibold">(UNESCO, 2018, p. 6)</span>.</p>
+        </div>
+       </div>
+       <div class="quote-box p-5 rounded-r-xl bg-white/50">
+        <p class="text-noche/90 italic">"La ciudadanía global se refiere a un sentido de pertenencia a una comunidad más amplia y a una humanidad común, promoviendo el respeto por la diversidad y la responsabilidad por las acciones propias."</p><cite class="text-tierra font-semibold text-sm block mt-2">— UNESCO (2019, p. 14)</cite>
+       </div>
+      </div><!-- 4 Pilares -->
+      <h3 class="font-display text-2xl font-bold text-center text-selva mb-8">🏛️ Los 4 Pilares de la Competencia Digital</h3>
+      <div class="grid md:grid-cols-2 gap-6 mb-12"><!-- Uso Ético -->
+       <div class="bg-crema p-6 rounded-2xl shadow-lg card-hover border-t-4 border-selva">
+        <div class="flex items-center gap-4 mb-4">
+         <div class="w-14 h-14 bg-selva rounded-xl flex items-center justify-center">
+          <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L4 7v10l8 5 8-5V7l-8-5zm0 2.5L17.5 8 12 11.5 6.5 8 12 4.5zM5.5 9.5l5.5 3v6.5l-5.5-3.5V9.5zm7 9.5v-6.5l5.5-3v6l-5.5 3.5z" />
+          </svg>
+         </div>
+         <h4 class="font-display text-lg font-bold text-selva">1. Uso Ético</h4>
+        </div>
+        <p class="text-noche/80 text-sm leading-relaxed">Utilizar la tecnología de manera <strong>responsable y respetuosa</strong>. Esto incluye respetar los derechos de autor, no plagiar contenido, y ser honesto en nuestras interacciones digitales.</p>
+        <div class="mt-4 p-3 bg-selva/10 rounded-lg">
+         <p class="text-xs text-selva font-semibold">💡 En nuestra comunidad: Respetar los saberes y creaciones de otros pueblos indígenas.</p>
+        </div>
+       </div><!-- Seguridad Digital -->
+       <div class="bg-crema p-6 rounded-2xl shadow-lg card-hover border-t-4 border-rio">
+        <div class="flex items-center gap-4 mb-4">
+         <div class="w-14 h-14 bg-rio rounded-xl flex items-center justify-center">
+          <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z" />
+          </svg>
+         </div>
+         <h4 class="font-display text-lg font-bold text-rio">2. Seguridad Digital</h4>
+        </div>
+        <p class="text-noche/80 text-sm leading-relaxed">Proteger nuestra <strong>información personal y privacidad</strong>. Usar contraseñas seguras, no compartir datos sensibles, y reconocer intentos de estafa o engaño en línea.</p>
+        <div class="mt-4 p-3 bg-rio/10 rounded-lg">
+         <p class="text-xs text-rio font-semibold">💡 En nuestra comunidad: Cuidar fotos y ubicaciones de nuestro territorio.</p>
+        </div>
+       </div><!-- Pensamiento Crítico -->
+       <div class="bg-crema p-6 rounded-2xl shadow-lg card-hover border-t-4 border-tierra">
+        <div class="flex items-center gap-4 mb-4">
+         <div class="w-14 h-14 bg-tierra rounded-xl flex items-center justify-center">
+          <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z" />
+          </svg>
+         </div>
+         <h4 class="font-display text-lg font-bold text-tierra">3. Pensamiento Crítico</h4>
+        </div>
+        <p class="text-noche/80 text-sm leading-relaxed"><strong>Analizar y cuestionar</strong> la información que encontramos en Internet. Verificar fuentes, distinguir hechos de opiniones, y no creer todo lo que vemos sin investigar.</p>
+        <div class="mt-4 p-3 bg-tierra/10 rounded-lg">
+         <p class="text-xs text-tierra font-semibold">💡 En nuestra comunidad: Contrastar información con el conocimiento de nuestros mayores.</p>
+        </div>
+       </div><!-- Participación Responsable -->
+       <div class="bg-crema p-6 rounded-2xl shadow-lg card-hover border-t-4 border-purple-600">
+        <div class="flex items-center gap-4 mb-4">
+         <div class="w-14 h-14 bg-purple-600 rounded-xl flex items-center justify-center">
+          <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+          </svg>
+         </div>
+         <h4 class="font-display text-lg font-bold text-purple-600">4. Participación Responsable</h4>
+        </div>
+        <p class="text-noche/80 text-sm leading-relaxed"><strong>Contribuir positivamente</strong> en espacios digitales. Expresar opiniones con respeto, denunciar contenido dañino, y usar Internet para el bien común.</p>
+        <div class="mt-4 p-3 bg-purple-100 rounded-lg">
+         <p class="text-xs text-purple-600 font-semibold">💡 En nuestra comunidad: Compartir nuestra cultura para educar, no para comercializarla sin permiso.</p>
+        </div>
+       </div>
+      </div><!-- Actividad Interactiva: Caso Práctico -->
+      <div id="caso-practico" class="bg-gradient-to-br from-noche to-tierra p-8 rounded-3xl text-white">
+       <h3 class="font-display text-2xl font-bold mb-6 text-center">🎮 Actividad Interactiva: Caso Práctico</h3>
+       <div class="bg-white/10 backdrop-blur p-6 rounded-2xl mb-6">
+        <p class="text-lg mb-4"><strong>📱 Situación:</strong> Recibes un mensaje en WhatsApp que dice: <em>"¡URGENTE! El gobierno va a quitar las tierras a todas las comunidades indígenas. Comparte este mensaje con 10 personas o perderás tu territorio."</em></p>
+        <p class="text-arena font-semibold">¿Qué harías en esta situación?</p>
+       </div>
+       <div id="caso-options" class="space-y-3"><button onclick="handleCasoResponse('A')" class="w-full text-left p-4 bg-white/20 hover:bg-white/30 rounded-xl transition-colors"> <span class="font-bold text-arena">A)</span> Compartir inmediatamente con todos mis contactos para alertarlos. </button> <button onclick="handleCasoResponse('B')" class="w-full text-left p-4 bg-white/20 hover:bg-white/30 rounded-xl transition-colors"> <span class="font-bold text-arena">B)</span> Verificar la información en fuentes oficiales antes de compartir. </button> <button onclick="handleCasoResponse('C')" class="w-full text-left p-4 bg-white/20 hover:bg-white/30 rounded-xl transition-colors"> <span class="font-bold text-arena">C)</span> Ignorar el mensaje y seguir con mis actividades. </button> <button onclick="handleCasoResponse('D')" class="w-full text-left p-4 bg-white/20 hover:bg-white/30 rounded-xl transition-colors"> <span class="font-bold text-arena">D)</span> Consultar con los líderes de la comunidad y mayores. </button>
+       </div>
+       <div id="caso-feedback" class="hidden mt-6 p-5 rounded-xl"></div>
+      </div>
+     </div>
+    </section><!-- SECCIÓN 5: COMPETENCIAS DIGITALES Y CULTURA -->
+    <section id="cultura" class="py-16 embera-pattern">
+     <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-12"><span class="inline-block px-4 py-1 bg-selva/20 text-selva rounded-full text-sm font-semibold mb-4">Módulo 4</span>
+       <h2 class="font-display text-3xl md:text-4xl font-bold text-tierra mb-4">🎭 Competencias Digitales y Cultura</h2>
+       <div class="w-24 h-1 bg-gradient-to-r from-tierra via-selva to-rio mx-auto"></div>
+      </div><!-- Introducción Pierre Lévy -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl mb-12">
+       <div class="flex flex-col md:flex-row gap-8 items-center">
+        <div class="w-32 h-32 bg-gradient-to-br from-selva to-rio rounded-full flex items-center justify-center flex-shrink-0"><span class="text-6xl">🧠</span>
+        </div>
+        <div>
+         <h3 class="font-display text-2xl font-bold text-selva mb-4">La Inteligencia Colectiva de Pierre Lévy</h3>
+         <p class="text-noche/80 leading-relaxed mb-4">El filósofo Pierre Lévy propone que en el ciberespacio se construye una <strong>inteligencia colectiva</strong>: "una inteligencia distribuida por todas partes, valorizada constantemente, coordinada en tiempo real, que conduce a una movilización efectiva de las competencias" <span class="text-tierra font-semibold">(Lévy, 2007, p. 19)</span>.</p>
+         <div class="quote-box p-4 rounded-r-xl">
+          <p class="italic text-noche/90">"Nadie sabe todo, todo el mundo sabe algo, todo el conocimiento reside en la humanidad."</p><cite class="text-tierra font-semibold text-sm">— Lévy (2007, p. 20)</cite>
+         </div>
+        </div>
+       </div>
+      </div><!-- Relación Cultura Digital y Ancestral -->
+      <div class="grid md:grid-cols-2 gap-8 mb-12">
+       <div class="bg-gradient-to-br from-tierra/20 to-tierra/5 p-6 rounded-2xl">
+        <h3 class="font-display text-xl font-bold text-tierra mb-4 flex items-center"><span class="mr-3">🏛️</span> Cultura Ancestral Embera</h3>
+        <ul class="space-y-3">
+         <li class="flex items-start"><span class="w-2 h-2 bg-tierra rounded-full mt-2 mr-3 flex-shrink-0"></span> <span class="text-noche/80">Transmisión oral de conocimientos entre generaciones</span></li>
+         <li class="flex items-start"><span class="w-2 h-2 bg-tierra rounded-full mt-2 mr-3 flex-shrink-0"></span> <span class="text-noche/80">Sabiduría de los Jaibanás (médicos tradicionales)</span></li>
+         <li class="flex items-start"><span class="w-2 h-2 bg-tierra rounded-full mt-2 mr-3 flex-shrink-0"></span> <span class="text-noche/80">Lengua Embera Chamí como vehículo cultural</span></li>
+         <li class="flex items-start"><span class="w-2 h-2 bg-tierra rounded-full mt-2 mr-3 flex-shrink-0"></span> <span class="text-noche/80">Artesanías con simbolismo espiritual</span></li>
+         <li class="flex items-start"><span class="w-2 h-2 bg-tierra rounded-full mt-2 mr-3 flex-shrink-0"></span> <span class="text-noche/80">Conexión profunda con el territorio y la naturaleza</span></li>
+        </ul>
+       </div>
+       <div class="bg-gradient-to-br from-rio/20 to-rio/5 p-6 rounded-2xl">
+        <h3 class="font-display text-xl font-bold text-rio mb-4 flex items-center"><span class="mr-3">💻</span> Cultura Digital</h3>
+        <ul class="space-y-3">
+         <li class="flex items-start"><span class="w-2 h-2 bg-rio rounded-full mt-2 mr-3 flex-shrink-0"></span> <span class="text-noche/80">Transmisión instantánea de información global</span></li>
+         <li class="flex items-start"><span class="w-2 h-2 bg-rio rounded-full mt-2 mr-3 flex-shrink-0"></span> <span class="text-noche/80">Conocimiento colectivo en plataformas digitales</span></li>
+         <li class="flex items-start"><span class="w-2 h-2 bg-rio rounded-full mt-2 mr-3 flex-shrink-0"></span> <span class="text-noche/80">Múltiples lenguajes y formatos multimedia</span></li>
+         <li class="flex items-start"><span class="w-2 h-2 bg-rio rounded-full mt-2 mr-3 flex-shrink-0"></span> <span class="text-noche/80">Creación y remix de contenidos</span></li>
+         <li class="flex items-start"><span class="w-2 h-2 bg-rio rounded-full mt-2 mr-3 flex-shrink-0"></span> <span class="text-noche/80">Comunidades virtuales sin fronteras geográficas</span></li>
+        </ul>
+       </div>
+      </div><!-- Punto de Encuentro -->
+      <div class="bg-gradient-to-r from-selva via-tierra to-rio p-1 rounded-3xl">
+       <div class="bg-white p-8 rounded-3xl">
+        <h3 class="font-display text-2xl font-bold text-center text-selva mb-6">🤝 Punto de Encuentro: Tecnología al Servicio de la Cultura</h3>
+        <p class="text-center text-noche/80 mb-8 max-w-3xl mx-auto">La tecnología puede ser una herramienta poderosa para <strong>fortalecer nuestra identidad cultural</strong>, no para reemplazarla. Como señala Lévy (2007), la inteligencia colectiva digital puede amplificar los saberes locales cuando se usa con conciencia crítica.</p>
+        <div class="grid md:grid-cols-3 gap-6">
+         <div class="text-center p-5 bg-selva/10 rounded-xl">
+          <div class="text-4xl mb-3">
+           📝
+          </div>
+          <h4 class="font-bold text-selva mb-2">Preservar la Lengua</h4>
+          <p class="text-sm text-noche/70">Crear diccionarios digitales, apps de aprendizaje y audios en Embera Chamí.</p>
+         </div>
+         <div class="text-center p-5 bg-tierra/10 rounded-xl">
+          <div class="text-4xl mb-3">
+           🎥
+          </div>
+          <h4 class="font-bold text-tierra mb-2">Documentar Memoria</h4>
+          <p class="text-sm text-noche/70">Grabar testimonios de mayores, rituales y conocimientos tradicionales.</p>
+         </div>
+         <div class="text-center p-5 bg-rio/10 rounded-xl">
+          <div class="text-4xl mb-3">
+           🌐
+          </div>
+          <h4 class="font-bold text-rio mb-2">Compartir Tradiciones</h4>
+          <p class="text-sm text-noche/70">Dar a conocer nuestra cultura al mundo de manera controlada y respetuosa.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- SECCIÓN 6: COSMOTECNIA Y SABERES SITUADOS -->
+    <section id="cosmotecnia" class="py-16 bg-gradient-to-br from-noche via-tierra to-selva text-white">
+     <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-12"><span class="inline-block px-4 py-1 bg-white/20 text-arena rounded-full text-sm font-semibold mb-4">Módulo 5</span>
+       <h2 class="font-display text-3xl md:text-4xl font-bold text-arena mb-4">🔮 Cosmotecnia y Saberes Situados</h2>
+       <div class="w-24 h-1 bg-gradient-to-r from-arena via-white to-arena mx-auto"></div>
+      </div><!-- Cosmotecnia de Yuk Hui -->
+      <div class="bg-white/10 backdrop-blur-sm p-8 rounded-3xl mb-12">
+       <div class="flex flex-col md:flex-row gap-8">
+        <div class="md:w-1/3 flex justify-center">
+         <svg class="w-40 h-40" viewbox="0 0 160 160"><!-- Símbolo cosmotecnia --> <circle cx="80" cy="80" r="70" fill="none" stroke="#F5DEB3" stroke-width="2" /> <circle cx="80" cy="80" r="50" fill="none" stroke="#F5DEB3" stroke-width="1.5" /> <circle cx="80" cy="80" r="30" fill="none" stroke="#F5DEB3" stroke-width="1" /> <!-- Elementos tecnológicos --> <rect x="65" y="65" width="30" height="30" rx="3" fill="#F5DEB3" opacity="0.3" /> <circle cx="80" cy="80" r="8" fill="#F5DEB3" /> <!-- Conexiones naturales --> <path d="M80 10 L80 30" stroke="#228B22" stroke-width="2" /> <path d="M80 130 L80 150" stroke="#228B22" stroke-width="2" /> <path d="M10 80 L30 80" stroke="#1E90FF" stroke-width="2" /> <path d="M130 80 L150 80" stroke="#1E90FF" stroke-width="2" /> <!-- Hojas --> <ellipse cx="80" cy="15" rx="8" ry="5" fill="#228B22" /> <ellipse cx="80" cy="145" rx="8" ry="5" fill="#228B22" /> <ellipse cx="15" cy="80" rx="5" ry="8" fill="#1E90FF" /> <ellipse cx="145" cy="80" rx="5" ry="8" fill="#1E90FF" />
+         </svg>
+        </div>
+        <div class="md:w-2/3">
+         <h3 class="font-display text-2xl font-bold text-arena mb-4">¿Qué es la Cosmotecnia?</h3>
+         <p class="text-white/90 leading-relaxed mb-4">El filósofo Yuk Hui propone el concepto de <strong>cosmotecnia</strong> para entender que cada cultura desarrolla su propia relación con la tecnología, basada en su visión del mundo (cosmología).</p>
+         <div class="bg-white/10 p-5 rounded-xl mb-4">
+          <p class="italic text-arena">"La cosmotecnia es la unificación del cosmos y la técnica... No existe una tecnología universal, sino múltiples tecnologías que emergen de diferentes cosmologías."</p><cite class="text-arena/80 font-semibold text-sm block mt-2">— Hui (2016, p. 10)</cite>
+         </div>
+         <p class="text-white/80 text-sm">Esto significa que la forma en que usamos Internet y la tecnología puede y debe estar conectada con nuestra <strong>manera de entender el mundo como pueblo Embera</strong>.</p>
+        </div>
+       </div>
+      </div><!-- Saberes Situados de Donna Haraway -->
+      <div class="bg-white/10 backdrop-blur-sm p-8 rounded-3xl mb-12">
+       <div class="flex flex-col md:flex-row-reverse gap-8">
+        <div class="md:w-1/3 flex justify-center">
+         <svg class="w-40 h-40" viewbox="0 0 160 160"><!-- Ojo estilizado (visión situada) --> <ellipse cx="80" cy="80" rx="60" ry="40" fill="none" stroke="#F5DEB3" stroke-width="2" /> <circle cx="80" cy="80" r="25" fill="#F5DEB3" opacity="0.3" /> <circle cx="80" cy="80" r="15" fill="#8B4513" /> <circle cx="85" cy="75" r="5" fill="white" /> <!-- Rayos de perspectiva --> <g stroke="#F5DEB3" stroke-width="1.5" opacity="0.7">
+           <line x1="80" y1="35" x2="80" y2="20" />
+           <line x1="110" y1="50" x2="125" y2="35" />
+           <line x1="50" y1="50" x2="35" y2="35" />
+           <line x1="125" y1="80" x2="145" y2="80" />
+           <line x1="35" y1="80" x2="15" y2="80" />
+           <line x1="110" y1="110" x2="125" y2="125" />
+           <line x1="50" y1="110" x2="35" y2="125" />
+           <line x1="80" y1="125" x2="80" y2="140" />
+          </g> <!-- Puntos de vista --> <circle cx="80" cy="15" r="4" fill="#228B22" /> <circle cx="130" cy="30" r="4" fill="#1E90FF" /> <circle cx="30" cy="30" r="4" fill="#A0522D" />
+         </svg>
+        </div>
+        <div class="md:w-2/3">
+         <h3 class="font-display text-2xl font-bold text-arena mb-4">¿Qué son los Saberes Situados?</h3>
+         <p class="text-white/90 leading-relaxed mb-4">La pensadora Donna Haraway nos enseña que todo conocimiento viene de algún lugar, de alguna experiencia particular. No existe un conocimiento "neutral" o "universal".</p>
+         <div class="bg-white/10 p-5 rounded-xl mb-4">
+          <p class="italic text-arena">"Argumento a favor de una doctrina y una práctica de la objetividad que favorezca la contestación, la deconstrucción, la construcción apasionada, las conexiones entretejidas, y que trate de transformar los sistemas del conocimiento."</p><cite class="text-arena/80 font-semibold text-sm block mt-2">— Haraway (1988, p. 584)</cite>
+         </div>
+         <p class="text-white/80 text-sm">Los <strong>saberes situados</strong> reconocen que el conocimiento Embera es tan válido como cualquier otro. Nuestra perspectiva desde el territorio tiene valor y aporta una visión única que enriquece la comprensión del mundo.</p>
+        </div>
+       </div>
+      </div><!-- Conexión con el Pensamiento Indígena -->
+      <div class="bg-arena/20 backdrop-blur-sm p-8 rounded-3xl">
+       <h3 class="font-display text-2xl font-bold text-arena mb-6 text-center">🌿 Conexión con el Pensamiento Propio Indígena</h3>
+       <div class="grid md:grid-cols-2 gap-8">
+        <div class="space-y-4">
+         <div class="bg-white/10 p-5 rounded-xl">
+          <h4 class="font-bold text-arena mb-2 flex items-center"><span class="mr-2">🌍</span> Relación con el Territorio</h4>
+          <p class="text-white/80 text-sm">Para el pueblo Embera, la tecnología debe estar al servicio de la defensa y cuidado del territorio, no de su explotación.</p>
+         </div>
+         <div class="bg-white/10 p-5 rounded-xl">
+          <h4 class="font-bold text-arena mb-2 flex items-center"><span class="mr-2">👁️</span> Visión desde el Lugar</h4>
+          <p class="text-white/80 text-sm">Nuestros conocimientos sobre plantas medicinales, clima y ecosistemas son saberes situados valiosos que la ciencia occidental está reconociendo.</p>
+         </div>
+        </div>
+        <div class="space-y-4">
+         <div class="bg-white/10 p-5 rounded-xl">
+          <h4 class="font-bold text-arena mb-2 flex items-center"><span class="mr-2">⚖️</span> Equilibrio y Armonía</h4>
+          <p class="text-white/80 text-sm">La cosmotecnia Embera buscaría una tecnología en equilibrio con la naturaleza, no que la destruya o la explote sin límite.</p>
+         </div>
+         <div class="bg-white/10 p-5 rounded-xl">
+          <h4 class="font-bold text-arena mb-2 flex items-center"><span class="mr-2">🔄</span> Reciprocidad</h4>
+          <p class="text-white/80 text-sm">Si tomamos conocimiento de Internet, también podemos aportar nuestra sabiduría al mundo digital. Es un intercambio.</p>
+         </div>
+        </div>
+       </div>
+       <div class="mt-8 bg-white/20 p-6 rounded-xl text-center">
+        <h4 class="font-display text-xl font-bold text-arena mb-3">🤔 Pregunta para Reflexionar</h4>
+        <p class="text-lg text-white italic">"¿Cómo podemos usar la tecnología sin perder nuestra identidad como pueblo Embera? ¿Es posible crear una tecnología propia que respete nuestra cosmología?"</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- SECCIÓN 7: RECURSOS EDUCATIVOS DIGITALES -->
+    <section id="recursos" class="py-16 bg-white">
+     <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-12"><span class="inline-block px-4 py-1 bg-rio/20 text-rio rounded-full text-sm font-semibold mb-4">Módulo 6</span>
+       <h2 class="font-display text-3xl md:text-4xl font-bold text-tierra mb-4">📚 Recursos Educativos Digitales</h2>
+       <div class="w-24 h-1 bg-gradient-to-r from-tierra via-selva to-rio mx-auto"></div>
+      </div><!-- Definición -->
+      <div class="bg-gradient-to-r from-selva/10 to-rio/10 p-8 rounded-3xl mb-12">
+       <h3 class="font-display text-xl font-bold text-selva mb-4">📖 ¿Qué son los Recursos Educativos Digitales (RED)?</h3>
+       <p class="text-noche/80 leading-relaxed">Los Recursos Educativos Digitales son <strong>materiales en formato digital diseñados para facilitar el aprendizaje</strong>. Pueden ser videos, aplicaciones, juegos interactivos, libros electrónicos, podcasts, simuladores y mucho más. Lo importante es que estén pensados para enseñar o aprender algo.</p>
+      </div><!-- Tipos de RED -->
+      <h3 class="font-display text-2xl font-bold text-center text-tierra mb-8">🎯 Tipos de Recursos Educativos Digitales</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+       <div class="bg-crema p-5 rounded-xl shadow-md card-hover text-center">
+        <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-3xl">🎬</span>
+        </div>
+        <h4 class="font-bold text-noche mb-2">Videos Educativos</h4>
+        <p class="text-sm text-noche/70">Tutoriales, documentales, clases grabadas que explican temas de manera visual.</p>
+        <p class="text-xs text-selva mt-2 font-semibold">Ej: YouTube Educativo, Khan Academy</p>
+       </div>
+       <div class="bg-crema p-5 rounded-xl shadow-md card-hover text-center">
+        <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-3xl">🖥️</span>
+        </div>
+        <h4 class="font-bold text-noche mb-2">Plataformas Virtuales</h4>
+        <p class="text-sm text-noche/70">Espacios en línea donde acceder a cursos, actividades y evaluaciones.</p>
+        <p class="text-xs text-selva mt-2 font-semibold">Ej: Colombia Aprende, Coursera</p>
+       </div>
+       <div class="bg-crema p-5 rounded-xl shadow-md card-hover text-center">
+        <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-3xl">📱</span>
+        </div>
+        <h4 class="font-bold text-noche mb-2">Aplicaciones Móviles</h4>
+        <p class="text-sm text-noche/70">Apps para celular que enseñan idiomas, matemáticas, ciencias y más.</p>
+        <p class="text-xs text-selva mt-2 font-semibold">Ej: Duolingo, Photomath</p>
+       </div>
+       <div class="bg-crema p-5 rounded-xl shadow-md card-hover text-center">
+        <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-3xl">🎮</span>
+        </div>
+        <h4 class="font-bold text-noche mb-2">Juegos Educativos</h4>
+        <p class="text-sm text-noche/70">Videojuegos diseñados para aprender jugando de forma divertida.</p>
+        <p class="text-xs text-selva mt-2 font-semibold">Ej: Minecraft Education, Kahoot!</p>
+       </div>
+      </div><!-- Enfoque: De consumidores a creadores -->
+      <div class="bg-gradient-to-br from-tierra to-selva p-1 rounded-3xl mb-12">
+       <div class="bg-white p-8 rounded-3xl">
+        <h3 class="font-display text-2xl font-bold text-tierra mb-6 text-center">✨ De Consumidores a Creadores de Contenido</h3>
+        <p class="text-center text-noche/80 max-w-3xl mx-auto mb-8">Es importante no solo <strong>consumir</strong> recursos digitales, sino también <strong>crear los propios</strong>. Como comunidad Embera, tenemos conocimientos únicos que pueden convertirse en recursos educativos para el mundo.</p>
+        <div class="grid md:grid-cols-3 gap-6">
+         <div class="text-center">
+          <div class="w-20 h-20 bg-tierra/20 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-4xl">📸</span>
+          </div>
+          <h4 class="font-bold text-tierra mb-2">Documentar</h4>
+          <p class="text-sm text-noche/70">Fotografiar y grabar nuestras tradiciones, artesanías y ceremonias (con permiso).</p>
+         </div>
+         <div class="text-center">
+          <div class="w-20 h-20 bg-selva/20 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-4xl">🎙️</span>
+          </div>
+          <h4 class="font-bold text-selva mb-2">Narrar</h4>
+          <p class="text-sm text-noche/70">Crear podcasts o audios con historias, mitos y enseñanzas de nuestros mayores.</p>
+         </div>
+         <div class="text-center">
+          <div class="w-20 h-20 bg-rio/20 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-4xl">🌐</span>
+          </div>
+          <h4 class="font-bold text-rio mb-2">Compartir</h4>
+          <p class="text-sm text-noche/70">Publicar contenido educativo sobre nuestra lengua y cultura para otras comunidades.</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Mini Actividad Creativa -->
+      <div id="actividad-creativa" class="bg-gradient-to-br from-selva to-rio p-8 rounded-3xl text-white">
+       <h3 class="font-display text-2xl font-bold mb-6 text-center">🎨 Mini Actividad: Diseña tu Recurso Digital</h3>
+       <p class="text-center text-white/90 mb-6">Imagina que vas a crear un recurso educativo digital para preservar un saber cultural de tu comunidad. Responde estas preguntas:</p>
+       <div class="bg-white/10 backdrop-blur p-6 rounded-2xl space-y-4">
+        <div><label class="block text-arena font-semibold mb-2">1. ¿Qué saber cultural quieres preservar?</label> <input type="text" id="saber-cultural" placeholder="Ej: Medicina tradicional, tejido de cestas, historias de origen..." class="w-full p-3 rounded-lg bg-white/20 text-white placeholder-white/50 border border-white/30 focus:border-arena focus:outline-none">
+        </div>
+        <div><label class="block text-arena font-semibold mb-2">2. ¿Qué formato usarías?</label> <select id="formato-recurso" class="w-full p-3 rounded-lg bg-white/20 text-white border border-white/30 focus:border-arena focus:outline-none"> <option value="" class="text-noche">Selecciona un formato...</option> <option value="video" class="text-noche">🎬 Video/Documental</option> <option value="audio" class="text-noche">🎙️ Podcast/Audio</option> <option value="app" class="text-noche">📱 Aplicación móvil</option> <option value="web" class="text-noche">🌐 Página web interactiva</option> <option value="ebook" class="text-noche">📖 Libro digital ilustrado</option> <option value="juego" class="text-noche">🎮 Juego educativo</option> </select>
+        </div>
+        <div><label class="block text-arena font-semibold mb-2">3. ¿Quién sería tu público objetivo?</label> <input type="text" id="publico-objetivo" placeholder="Ej: Niños de la comunidad, jóvenes, todo público..." class="w-full p-3 rounded-lg bg-white/20 text-white placeholder-white/50 border border-white/30 focus:border-arena focus:outline-none">
+        </div><button onclick="mostrarIdeaRecurso()" class="w-full py-3 bg-arena text-noche font-bold rounded-lg hover:bg-white transition-colors"> ✨ Ver mi idea de recurso </button>
+        <div id="idea-recurso-resultado" class="hidden mt-4 p-4 bg-white/20 rounded-xl"></div>
+       </div>
+      </div>
+     </div>
+    </section><!-- SECCIÓN 8: QUIZ INTERACTIVO -->
+    <section id="quiz" class="py-16 embera-pattern">
+     <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center mb-12"><span class="inline-block px-4 py-1 bg-tierra/20 text-tierra rounded-full text-sm font-semibold mb-4">Evaluación</span>
+       <h2 class="font-display text-3xl md:text-4xl font-bold text-tierra mb-4">✅ Quiz: Pon a Prueba tu Conocimiento</h2>
+       <div class="w-24 h-1 bg-gradient-to-r from-tierra via-selva to-rio mx-auto"></div>
+       <p class="mt-4 text-noche/70">Responde las 5 preguntas para verificar lo que aprendiste.</p>
+      </div>
+      <div class="bg-white p-8 rounded-3xl shadow-xl">
+       <div id="quiz-container">
+        <div id="quiz-progress" class="mb-6">
+         <div class="flex justify-between text-sm text-noche/70 mb-2"><span>Pregunta <span id="current-question">1</span> de 5</span> <span id="score-display" class="hidden">Puntuación: <span id="quiz-score">0</span>/5</span>
+         </div>
+         <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-selva to-rio transition-all duration-300" style="width: 20%"></div>
+         </div>
+        </div>
+        <div id="question-container"><!-- Las preguntas se cargan dinámicamente -->
+        </div>
+        <div id="quiz-result" class="hidden text-center py-8">
+         <div id="result-icon" class="text-8xl mb-4"></div>
+         <h3 id="result-title" class="font-display text-2xl font-bold mb-2"></h3>
+         <p id="result-message" class="text-noche/70 mb-6"></p><button onclick="resetQuiz()" class="px-6 py-3 bg-selva text-white font-bold rounded-full hover:bg-selvaLight transition-colors"> 🔄 Intentar de nuevo </button>
+        </div>
+       </div>
+      </div><!-- Reflexión Final -->
+      <div class="mt-12 bg-gradient-to-r from-tierra via-selva to-rio p-1 rounded-3xl">
+       <div class="bg-white p-8 rounded-3xl">
+        <h3 class="font-display text-2xl font-bold text-tierra mb-6 text-center">📝 Reflexión Final</h3>
+        <p class="text-center text-noche/80 mb-6">Escribe una breve reflexión sobre lo que aprendiste hoy y cómo puedes aplicarlo en tu vida y comunidad.</p><textarea id="reflexion-final" rows="5" placeholder="Escribe tu reflexión aquí... ¿Qué aprendiste? ¿Cómo puedes usar la tecnología para fortalecer tu cultura?" class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-selva focus:outline-none resize-none"></textarea> <button onclick="guardarReflexion()" class="mt-4 w-full py-3 bg-selva text-white font-bold rounded-xl hover:bg-selvaLight transition-colors"> 💾 Guardar mi reflexión </button>
+        <div id="reflexion-feedback" class="hidden mt-4 p-4 bg-selva/10 rounded-xl text-selva"></div>
+       </div>
+      </div>
+     </div>
+    </section><!-- SECCIÓN 9: REFERENCIAS APA -->
+    <section id="referencias" class="py-16 bg-noche text-white">
+     <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center mb-12">
+       <h2 class="font-display text-3xl md:text-4xl font-bold text-arena mb-4">📚 Referencias</h2>
+       <p class="text-white/70">Norma APA 7ª Edición</p>
+       <div class="w-24 h-1 bg-gradient-to-r from-arena via-white to-arena mx-auto mt-4"></div>
+      </div>
+      <div class="bg-white/10 backdrop-blur p-8 rounded-3xl">
+       <ul class="space-y-6 text-white/90">
+        <li class="pl-8 -indent-8">Castells, M. (2001). <em>La era de la información: economía, sociedad y cultura. Vol. 1: La sociedad red</em> (2ª ed.). Alianza Editorial.</li>
+        <li class="pl-8 -indent-8">Haraway, D. (1988). Situated knowledges: The science question in feminism and the privilege of partial perspective. <em>Feminist Studies, 14</em>(3), 575-599. https://doi.org/10.2307/3178066</li>
+        <li class="pl-8 -indent-8">Hui, Y. (2016). <em>The question concerning technology in China: An essay in cosmotechnics</em>. Urbanomic Media Ltd.</li>
+        <li class="pl-8 -indent-8">Lévy, P. (2007). <em>Cibercultura: La cultura de la sociedad digital</em>. Anthropos Editorial.</li>
+        <li class="pl-8 -indent-8">Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura [UNESCO]. (2018). <em>A global framework of reference on digital literacy skills for indicator 4.4.2</em>. UNESCO Institute for Statistics. http://uis.unesco.org/sites/default/files/documents/ip51-global-framework-reference-digital-literacy-skills-2018-en.pdf</li>
+        <li class="pl-8 -indent-8">Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura [UNESCO]. (2019). <em>Educación para la ciudadanía mundial: Temas y objetivos de aprendizaje</em>. UNESCO. https://unesdoc.unesco.org/ark:/48223/pf0000233876</li>
+       </ul>
+      </div><!-- Footer -->
+      <div class="mt-12 text-center">
+       <div class="flex justify-center space-x-2 mb-4">
+        <div class="w-3 h-3 bg-tierra rotate-45"></div>
+        <div class="w-3 h-3 bg-selva rotate-45"></div>
+        <div class="w-3 h-3 bg-rio rotate-45"></div>
+        <div class="w-3 h-3 bg-tierra rotate-45"></div>
+        <div class="w-3 h-3 bg-selva rotate-45"></div>
+       </div>
+       <p class="text-white/60 text-sm">Recurso Educativo Digital desarrollado para la comunidad Embera de Mistrató, Risaralda</p>
+       <p class="text-white/40 text-xs mt-2">🌿 Tecnología al servicio de la cultura y el territorio 🌿</p>
+      </div>
+     </div>
+    </section>
+   </main>
+  </div>
+  <script>
+    // Configuración por defecto
+    const defaultConfig = {
+      site_title: 'Internet y Cultura',
+      welcome_message: 'Bienvenidos, estudiantes de la comunidad Embera de Mistrató.',
+      primary_color: '#8B4513',
+      secondary_color: '#228B22',
+      accent_color: '#1E90FF',
+      text_color: '#2F4F4F',
+      background_color: '#FFF8DC',
+      font_family: 'Nunito',
+      font_size: 16
+    };
+    
+    let config = { ...defaultConfig };
+    
+    // Inicializar SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          applyConfig();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.primary_color || defaultConfig.primary_color,
+              set: (value) => window.elementSdk.setConfig({ primary_color: value })
+            },
+            {
+              get: () => cfg.secondary_color || defaultConfig.secondary_color,
+              set: (value) => window.elementSdk.setConfig({ secondary_color: value })
+            },
+            {
+              get: () => cfg.accent_color || defaultConfig.accent_color,
+              set: (value) => window.elementSdk.setConfig({ accent_color: value })
+            },
+            {
+              get: () => cfg.text_color || defaultConfig.text_color,
+              set: (value) => window.elementSdk.setConfig({ text_color: value })
+            },
+            {
+              get: () => cfg.background_color || defaultConfig.background_color,
+              set: (value) => window.elementSdk.setConfig({ background_color: value })
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => cfg.font_family || defaultConfig.font_family,
+            set: (value) => window.elementSdk.setConfig({ font_family: value })
+          },
+          fontSizeable: {
+            get: () => cfg.font_size || defaultConfig.font_size,
+            set: (value) => window.elementSdk.setConfig({ font_size: value })
+          }
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['site_title', cfg.site_title || defaultConfig.site_title],
+          ['welcome_message', cfg.welcome_message || defaultConfig.welcome_message]
+        ])
+      });
+    }
+    
+    function applyConfig() {
+      const navTitle = document.getElementById('nav-title');
+      if (navTitle) navTitle.textContent = config.site_title || defaultConfig.site_title;
+      
+      const mainTitle = document.getElementById('main-title');
+      if (mainTitle) {
+        mainTitle.style.color = config.primary_color || defaultConfig.primary_color;
+      }
+      
+      document.body.style.fontFamily = `${config.font_family || defaultConfig.font_family}, sans-serif`;
+      document.body.style.fontSize = `${config.font_size || defaultConfig.font_size}px`;
+      document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      document.body.style.color = config.text_color || defaultConfig.text_color;
+    }
+    
+    // Menú móvil
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    // Cerrar menú al hacer click en un enlace
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+    
+    // Caso práctico
+    function handleCasoResponse(option) {
+      const feedback = document.getElementById('caso-feedback');
+      const options = document.getElementById('caso-options');
+      
+      let message = '';
+      let bgClass = '';
+      
+      if (option === 'B' || option === 'D') {
+        bgClass = 'bg-green-500/30';
+        if (option === 'B') {
+          message = `<div class="flex items-start gap-3">
+            <span class="text-3xl">✅</span>
+            <div>
+              <strong class="text-green-300">¡Excelente decisión!</strong>
+              <p class="mt-2">Verificar la información en fuentes oficiales es fundamental para combatir la desinformación. 
+              Como señala UNESCO (2018), el pensamiento crítico es una competencia digital esencial.</p>
+            </div>
+          </div>`;
+        } else {
+          message = `<div class="flex items-start gap-3">
+            <span class="text-3xl">✅</span>
+            <div>
+              <strong class="text-green-300">¡Muy buena decisión!</strong>
+              <p class="mt-2">Consultar con los líderes y mayores de la comunidad es una excelente práctica. 
+              Combina los saberes situados (Haraway, 1988) con el pensamiento crítico digital.</p>
+            </div>
+          </div>`;
+        }
+      } else {
+        bgClass = 'bg-red-500/30';
+        if (option === 'A') {
+          message = `<div class="flex items-start gap-3">
+            <span class="text-3xl">⚠️</span>
+            <div>
+              <strong class="text-red-300">Cuidado con esta acción</strong>
+              <p class="mt-2">Compartir información sin verificar contribuye a la desinformación. 
+              Los mensajes con urgencia y amenazas suelen ser falsos. Siempre verifica antes de compartir.</p>
+            </div>
+          </div>`;
+        } else {
+          message = `<div class="flex items-start gap-3">
+            <span class="text-3xl">⚠️</span>
+            <div>
+              <strong class="text-yellow-300">Podrías hacer más</strong>
+              <p class="mt-2">Aunque ignorar es mejor que compartir información falsa, como ciudadanos digitales responsables 
+              podríamos investigar y alertar a otros sobre posibles engaños.</p>
+            </div>
+          </div>`;
+        }
+      }
+      
+      feedback.innerHTML = message;
+      feedback.className = `mt-6 p-5 rounded-xl ${bgClass}`;
+      feedback.classList.remove('hidden');
+      
+      // Deshabilitar botones
+      options.querySelectorAll('button').forEach(btn => {
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+      });
+    }
+    
+    // Mini actividad de recurso digital
+    function mostrarIdeaRecurso() {
+      const saber = document.getElementById('saber-cultural').value;
+      const formato = document.getElementById('formato-recurso').value;
+      const publico = document.getElementById('publico-objetivo').value;
+      const resultado = document.getElementById('idea-recurso-resultado');
+      
+      if (!saber || !formato || !publico) {
+        resultado.innerHTML = '<p class="text-red-300">⚠️ Por favor completa todos los campos para ver tu idea.</p>';
+        resultado.classList.remove('hidden');
+        return;
+      }
+      
+      const formatos = {
+        'video': '🎬 un video documental',
+        'audio': '🎙️ un podcast o serie de audios',
+        'app': '📱 una aplicación móvil',
+        'web': '🌐 una página web interactiva',
+        'ebook': '📖 un libro digital ilustrado',
+        'juego': '🎮 un juego educativo'
+      };
+      
+      resultado.innerHTML = `
+        <div class="text-center">
+          <div class="text-4xl mb-3">🌟</div>
+          <h4 class="font-bold text-arena mb-3">¡Tu idea de recurso educativo!</h4>
+          <p class="text-white">
+            Crearás <strong>${formatos[formato]}</strong> sobre <strong>"${saber}"</strong> 
+            dirigido a <strong>${publico}</strong>.
+          </p>
+          <p class="mt-3 text-arena/80 text-sm">
+            Este recurso contribuirá a la preservación de la cultura Embera y puede ser compartido 
+            con otras comunidades para fortalecer la inteligencia colectiva (Lévy, 2007).
+          </p>
+        </div>
+      `;
+      resultado.classList.remove('hidden');
+    }
+    
+    // Quiz
+    const quizQuestions = [
+      {
+        question: "Según Manuel Castells (2001), ¿qué es la 'Sociedad Red'?",
+        options: [
+          "Una red de pesca tradicional",
+          "Una sociedad donde las relaciones se transforman por la tecnología de Internet",
+          "Un grupo de redes sociales",
+          "Una empresa de telecomunicaciones"
+        ],
+        correct: 1,
+        explanation: "Castells describe la Sociedad Red como una nueva forma de organización social donde Internet transforma fundamentalmente las relaciones sociales, económicas y culturales."
+      },
+      {
+        question: "¿Cuál es una característica principal de la Web 2.0?",
+        options: [
+          "Solo permite leer información",
+          "Es completamente inteligente y autónoma",
+          "Permite a los usuarios crear y compartir contenido",
+          "No necesita conexión a Internet"
+        ],
+        correct: 2,
+        explanation: "La Web 2.0 se caracteriza por ser participativa, permitiendo a los usuarios no solo consumir sino también crear y compartir contenido (blogs, redes sociales, wikis)."
+      },
+      {
+        question: "Según UNESCO (2018), ¿qué incluyen las competencias digitales?",
+        options: [
+          "Solo saber usar un computador",
+          "Uso ético, seguridad digital, pensamiento crítico y participación responsable",
+          "Únicamente navegar por Internet",
+          "Solo usar redes sociales"
+        ],
+        correct: 1,
+        explanation: "UNESCO define las competencias digitales como un conjunto integral que incluye habilidades técnicas, éticas, críticas y de participación ciudadana."
+      },
+      {
+        question: "¿Qué propone Yuk Hui (2016) con el concepto de 'cosmotecnia'?",
+        options: [
+          "Que toda la tecnología es mala",
+          "Que cada cultura puede desarrollar su propia relación con la tecnología según su cosmovisión",
+          "Que solo existe una forma de usar la tecnología",
+          "Que la tecnología debe eliminarse"
+        ],
+        correct: 1,
+        explanation: "La cosmotecnia de Hui propone que no existe una tecnología universal, sino que cada cultura puede desarrollar tecnologías acordes a su propia visión del mundo."
+      },
+      {
+        question: "¿Qué significa 'saberes situados' según Donna Haraway (1988)?",
+        options: [
+          "Conocimientos que solo están en un sitio web",
+          "Que todo conocimiento viene de un lugar y perspectiva particular, no existe conocimiento neutral",
+          "Saberes que se olvidan fácilmente",
+          "Información guardada en la nube"
+        ],
+        correct: 1,
+        explanation: "Haraway argumenta que todo conocimiento está situado en una perspectiva particular, valorando así los conocimientos locales e indígenas como igualmente válidos."
+      }
+    ];
+    
+    let currentQuestion = 0;
+    let score = 0;
+    
+    function loadQuestion() {
+      const container = document.getElementById('question-container');
+      const q = quizQuestions[currentQuestion];
+      
+      container.innerHTML = `
+        <div class="mb-6">
+          <h3 class="font-display text-xl font-bold text-tierra mb-4">${q.question}</h3>
+          <div class="space-y-3">
+            ${q.options.map((opt, i) => `
+              <button onclick="checkAnswer(${i})" class="quiz-option w-full text-left p-4 bg-crema hover:bg-selva/20 rounded-xl transition-colors border-2 border-transparent hover:border-selva">
+                <span class="font-bold text-tierra mr-2">${String.fromCharCode(65 + i)})</span> ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div id="answer-feedback" class="hidden mt-4 p-4 rounded-xl"></div>
+      `;
+      
+      document.getElementById('current-question').textContent = currentQuestion + 1;
+      document.getElementById('progress-bar').style.width = `${((currentQuestion + 1) / quizQuestions.length) * 100}%`;
+    }
+    
+    function checkAnswer(selected) {
+      const q = quizQuestions[currentQuestion];
+      const feedback = document.getElementById('answer-feedback');
+      const buttons = document.querySelectorAll('.quiz-option');
+      
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.correct) {
+          btn.classList.add('bg-green-100', 'border-green-500');
+        } else if (i === selected && selected !== q.correct) {
+          btn.classList.add('bg-red-100', 'border-red-500');
+        }
+      });
+      
+      if (selected === q.correct) {
+        score++;
+        feedback.innerHTML = `
+          <div class="flex items-start gap-3 text-green-700">
+            <span class="text-2xl">✅</span>
+            <div>
+              <strong>¡Correcto!</strong>
+              <p class="text-sm mt-1">${q.explanation}</p>
+            </div>
+          </div>
+        `;
+        feedback.classList.add('bg-green-50');
+      } else {
+        feedback.innerHTML = `
+          <div class="flex items-start gap-3 text-red-700">
+            <span class="text-2xl">❌</span>
+            <div>
+              <strong>Incorrecto</strong>
+              <p class="text-sm mt-1">${q.explanation}</p>
+            </div>
+          </div>
+        `;
+        feedback.classList.add('bg-red-50');
+      }
+      
+      feedback.classList.remove('hidden');
+      
+      setTimeout(() => {
+        currentQuestion++;
+        if (currentQuestion < quizQuestions.length) {
+          loadQuestion();
+        } else {
+          showResult();
+        }
+      }, 3000);
+    }
+    
+    function showResult() {
+      const container = document.getElementById('question-container');
+      const result = document.getElementById('quiz-result');
+      const resultIcon = document.getElementById('result-icon');
+      const resultTitle = document.getElementById('result-title');
+      const resultMessage = document.getElementById('result-message');
+      
+      container.classList.add('hidden');
+      result.classList.remove('hidden');
+      
+      const percentage = (score / quizQuestions.length) * 100;
+      
+      if (percentage >= 80) {
+        resultIcon.textContent = '🏆';
+        resultTitle.textContent = '¡Excelente!';
+        resultTitle.classList.add('text-selva');
+        resultMessage.textContent = `Obtuviste ${score} de ${quizQuestions.length} respuestas correctas. ¡Dominas muy bien estos conceptos!`;
+      } else if (percentage >= 60) {
+        resultIcon.textContent = '👍';
+        resultTitle.textContent = '¡Muy bien!';
+        resultTitle.classList.add('text-rio');
+        resultMessage.textContent = `Obtuviste ${score} de ${quizQuestions.length} respuestas correctas. ¡Buen trabajo, sigue aprendiendo!`;
+      } else {
+        resultIcon.textContent = '💪';
+        resultTitle.textContent = '¡Sigue practicando!';
+        resultTitle.classList.add('text-tierra');
+        resultMessage.textContent = `Obtuviste ${score} de ${quizQuestions.length} respuestas correctas. Te recomendamos repasar los módulos.`;
+      }
+      
+      document.getElementById('score-display').classList.remove('hidden');
+      document.getElementById('quiz-score').textContent = score;
+    }
+    
+    function resetQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      document.getElementById('question-container').classList.remove('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('score-display').classList.add('hidden');
+      loadQuestion();
+    }
+    
+    // Reflexión final
+    function guardarReflexion() {
+      const reflexion = document.getElementById('reflexion-final').value;
+      const feedback = document.getElementById('reflexion-feedback');
+      
+      if (reflexion.trim().length < 20) {
+        feedback.innerHTML = '⚠️ Por favor escribe una reflexión más completa (mínimo 20 caracteres).';
+        feedback.classList.remove('hidden', 'bg-selva/10', 'text-selva');
+        feedback.classList.add('bg-red-100', 'text-red-600');
+        return;
+      }
+      
+      feedback.innerHTML = `
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">✅</span>
+          <div>
+            <strong>¡Reflexión guardada!</strong>
+            <p class="text-sm mt-1">Gracias por compartir tus pensamientos. Recuerda que la tecnología es una herramienta que podemos usar para fortalecer nuestra cultura y comunidad.</p>
+          </div>
+        </div>
+      `;
+      feedback.classList.remove('hidden', 'bg-red-100', 'text-red-600');
+      feedback.classList.add('bg-selva/10', 'text-selva');
+    }
+    
+    // Inicializar quiz al cargar
+    loadQuestion();
+    
+    // Smooth scroll para navegación
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+    
+    // Aplicar configuración inicial
+    applyConfig();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ce0095ac301c7d5',t:'MTc3MTEwODUwNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
